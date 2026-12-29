@@ -1,0 +1,74 @@
+{
+  "about": "The unit's own amp, its synth engine AMP, as one more effect in the lists of effects of a synth sound, a drum sound and the master, in stereo: volume, compressor, tone and drive. It calls the firmware's own compressor and equaliser on objects of its own and makes the volume and drive steps with the same sums, so it sounds as the engine does, bit for bit, and leaves the engine alone. Same page, without the input's icons and without the tuner. It stands on the unit's cwo, whose knobs have the engine's travel: without the pack, a sound saved with it plays dry. It changes no place of the firmware and needs the base. OS 1.7.3 only.",
+  "name": "amp fx",
+  "version": 1,
+  "interface": 1,
+  "build": "build_amp_fx",
+  "sources": [
+    "examples/amp-fx/amp-fx.cpp",
+    "examples/amp-fx/amp-fx_pictures.s",
+    "examples/amp-fx/amp-fx_card.s"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [
+    {
+      "name": "amp_fx.svg",
+      "file": "examples/amp-fx/amp_fx.svg.make"
+    }
+  ],
+  "card": {
+    "level": 10,
+    "frame": "amp_fx_frame",
+    "pick": null,
+    "pictures": true,
+    "input": "amp_fx_input",
+    "asks": [
+      {
+        "kind": "effect",
+        "name": "amp fx",
+        "rides": "cwo",
+        "mono": false,
+        "tails": false,
+        "cycles": 45000,
+        "state_bytes": 1280,
+        "state_align": 32,
+        "process": "amp_fx_process",
+        "reset": null,
+        "shown": "amp_fx_shown",
+        "wagons": true,
+        "params": [
+          {
+            "name": "vol",
+            "low": 0,
+            "high": 32767,
+            "start": 28159
+          },
+          {
+            "name": "comp",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          },
+          {
+            "name": "tone",
+            "low": 0,
+            "high": 32767,
+            "start": 16384
+          },
+          {
+            "name": "drive",
+            "low": 0,
+            "high": 32767,
+            "start": 0
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
